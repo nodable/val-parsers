@@ -97,6 +97,10 @@ describe('encodeXmlSafe: false', () => {
 describe('non-ASCII named entities — encodeAllNamed: true', () => {
   const enc = make({ encodeXmlSafe: true, encodeAllNamed: true });
 
+  test('encodes ô and both box corners with their HTML names', () => {
+    expect(enc.encode('ô ╕ ╖')).toBe('&ocirc; &boxdL; &boxDl;');
+  });
+
   test('encodes © → &COPY;', () => expect(enc.encode('©')).toBe('&COPY;'));
   test('encodes ® → &REG;', () => expect(enc.encode('®')).toBe('&REG;'));
   test('encodes ™ → &trade;', () => expect(enc.encode('™')).toBe('&TRADE;'));
