@@ -4,6 +4,7 @@
  */
 
 import EntityDecoder from '../src/EntityDecoder.js';
+import { ALL_ENTITIES } from '../src/all-entities.js';
 
 import {
   COMMON_HTML,
@@ -91,6 +92,11 @@ describe('built-in XML entities', () => {
 // 3. namedEntities — extending the base map
 // ---------------------------------------------------------------------------
 describe('namedEntities option', () => {
+  test('keeps ocirc distinct from ocir and the two box corners separate', () => {
+    const r = make({ namedEntities: ALL_ENTITIES });
+    expect(r.decode('h&ocirc;tel &ocir; &circledcirc; &boxDl; &boxdL;')).toBe('hôtel ⊚ ⊚ ╖ ╕');
+  });
+
   test('entities in namedEntities are resolved', () => {
     const r = make({ namedEntities: { foo: 'BAR' } });
     expect(r.decode('&foo;')).toBe('BAR');
